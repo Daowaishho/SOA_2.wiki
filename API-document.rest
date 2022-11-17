@@ -1,0 +1,396 @@
+{
+	"info": {
+		"_postman_id": "8f041176-91c4-4d5e-990e-47609e790b00",
+		"name": "SOA lab2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20258356"
+	},
+	"item": [
+		{
+			"name": "Operator",
+			"item": [
+				{
+					"name": "insertOperator",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "黄舒杰",
+									"description": "操作人员的名字",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "123",
+									"description": "操作人员的密码",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:8080/Operators/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Operators",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteOperator",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/Operators/xa",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Operators",
+								"xa"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateOperator",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/Operators/黄舒杰?password=1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Operators",
+								"黄舒杰"
+							],
+							"query": [
+								{
+									"key": "password",
+									"value": "1",
+									"description": "操作人员新的密码"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "selectOperators",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/Operators/黄",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Operators",
+								"黄"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Room",
+			"item": [
+				{
+					"name": "insertRoom",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "roomName",
+									"value": "B404",
+									"description": "会议室的名字",
+									"type": "text"
+								},
+								{
+									"key": "available",
+									"value": "true",
+									"description": "会议室当前是否可用",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:8080/Rooms/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Rooms",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteRoom",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/Rooms/B102",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Rooms",
+								"B102"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateRoom",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/Rooms/B101?available=false",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Rooms",
+								"B101"
+							],
+							"query": [
+								{
+									"key": "available",
+									"value": "false",
+									"description": "要修改的会议室可用状态"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "selectRooms",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/Rooms/B",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Rooms",
+								"B"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reserve",
+			"item": [
+				{
+					"name": "insertReserve",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "operatorName",
+									"value": "黄舒杰",
+									"description": "操作者的名字",
+									"type": "text"
+								},
+								{
+									"key": "roomName",
+									"value": "B404",
+									"description": "会议室的名字",
+									"type": "text"
+								},
+								{
+									"key": "beginTime",
+									"value": "5002-01-1 01:12:11",
+									"description": "预约的开始时间",
+									"type": "text"
+								},
+								{
+									"key": "endTime",
+									"value": "6020-01-11 01:11:1",
+									"description": "预约的结束时间",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:8080/Reserves/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Reserves",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteReserve",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/Reserves/5",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Reserves",
+								"5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateReserve",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/Reserves/2?operatorName=x&roomName=B102&beginTime=2000-01-1 01:12:11&endTime=2003-01-1 01:12:10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Reserves",
+								"2"
+							],
+							"query": [
+								{
+									"key": "operatorName",
+									"value": "x",
+									"description": "操作者的名字"
+								},
+								{
+									"key": "roomName",
+									"value": "B102",
+									"description": "会议室的名字"
+								},
+								{
+									"key": "beginTime",
+									"value": "2000-01-1 01:12:11",
+									"description": "预约的开始时间"
+								},
+								{
+									"key": "endTime",
+									"value": "2003-01-1 01:12:10",
+									"description": "预约的结束时间"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "selectReserves",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "operatorName",
+									"value": "黄",
+									"description": "操作的名字的关键字",
+									"type": "text"
+								},
+								{
+									"key": "roomName",
+									"value": "B",
+									"description": "会议室名字的关键字",
+									"type": "text"
+								},
+								{
+									"key": "beginTime",
+									"value": "1020-01-1 01:11:11",
+									"description": "开始时间范围",
+									"type": "text"
+								},
+								{
+									"key": "endTime",
+									"value": "9999-01-1 01:11:11",
+									"description": "结束时间范围",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:8080/Reserves/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Reserves",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
